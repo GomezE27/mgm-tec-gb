@@ -1,0 +1,35 @@
+# Configuração Render (render.yaml)
+# Este arquivo permite deploy automático via Infrastructure as Code
+
+services:
+  # Web Service Principal
+  - type: web
+    name: mgm-tec-gb
+    env: node
+    region: frankfurt  # Escolha: oregon, frankfurt, singapore
+    plan: free  # ou starter, standard
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    
+    # Variáveis de Ambiente
+    envVars:
+      - key: NODE_ENV
+        value: production
+      
+      - key: PORT
+        value: 10000
+      
+      # Adicione sua chave Hugging Face no dashboard (não commitar no Git!)
+      - key: HUGGING_FACE_API_KEY
+        sync: false  # Sincronizar do dashboard
+    
+    # Auto-deploy em push
+    autoDeploy: true
+    
+    # Branch para deploy
+    branch: main
+
+# Configurações opcionais adicionais
+# databases: []  # Adicione databases se necessário
+# envVarGroups: []  # Grupos de variáveis compartilhadas

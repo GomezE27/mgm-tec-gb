@@ -13,7 +13,7 @@ app.use((req, res, next) => {
   next();
 });
 
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000; // Render usa PORT automático (geralmente 10000)
 const HF_API_KEY = process.env.HUGGING_FACE_API_KEY || null;
 const HF_API_URL = process.env.HF_API_URL || 'https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.1';
 
@@ -139,8 +139,10 @@ app.get('/api/status', (req, res) => {
 // Servir arquivos estÃ¡ticos (colocado apÃ³s as rotas para nÃ£o interferir nas APIs)
 app.use(express.static(path.join(__dirname)));
 
-app.listen(PORT, () => {
-  console.log(`âœ“ Servidor rodando em http://localhost:${PORT}`);
-  console.log(`ðŸ§  Hugging Face API: ${HF_API_KEY ? 'Ativada' : 'NÃ£o configurada'}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`✔ Servidor rodando na porta ${PORT}`);
+  console.log(`🌐 Ambiente: ${process.env.NODE_ENV || 'development'}`);
+  console.log(`🧠 Hugging Face API: ${HF_API_KEY ? 'Ativada' : 'Não configurada'}`);
+  console.log(`📡 Acesse: http://localhost:${PORT}`);
 });
 

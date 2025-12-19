@@ -46,6 +46,11 @@
         </script>
 </head>
 <body>
+    <!-- LOADING SPINNER -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Carregando conteúdo com IA...</p>
+    </div>
     <!-- HEADER COM NAVEGAÇÃO -->
     <header>
         <div class="container">
@@ -62,8 +67,18 @@
                     <li><a href="#sobre" class="nav-link">Sobre</a></li>
                 </ul>
             </nav>
+            <div class="header-actions">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="🔍 Buscar..." />
+                    <div id="search-results" class="search-results"></div>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" title="Alternar tema">🌙</button>
+            </div>
         </div>
     </header>
+
+    <!-- BOTÃO VOLTAR AO TOPO -->
+    <button id="scroll-to-top" class="scroll-to-top" title="Voltar ao topo">↑</button>
 
     <!-- SEÇÃO HERO -->
     <section id="inicio" class="hero">
